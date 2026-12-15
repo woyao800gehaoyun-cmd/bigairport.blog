@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProtocolEncyclopediaSection from '../../components/ProtocolGuide/ProtocolEncyclopediaSection.astro';
+import { getCollection } from 'astro:content';
+
+const protoArticles = (await getCollection('articles'))
+  .filter((a) => a.data.category === '协议百科')
+  .sort((a, b) => a.slug.localeCompare(b.slug));
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+    { '@type': 'ListItem', position: 2, name: '协议百科', item: 'https://bigairport.blog/protocols/' },
+  ],
+};
+---
+<BaseLayout
+  title="机场协议百科：SS、SSR、V2Ray、VMess、VLESS、Trojan与sing-box对比｜机场大观"
+  description="系统梳理常见机场代理协议（Shadowsocks、ShadowsocksR、V2Ray/VMess、VLESS、Trojan 与 sing-box 内核）的加密特征、客户端兼容性与选型建议。"
+  canonicalPath="/protocols/"
+  jsonLd={breadcrumbLd}
+  updatedAt="2026-12-15"
+>
+  <section class="band-gray" style="padding: 40px 0; border-bottom: 2px solid var(--graphite);">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>协议百科</span>
+      </nav>
+      <span class="stamp-badge stamp-badge--coral">协议知识图谱</span>
+      <h1 class="section-title" style="margin-top: 12px;">机场代理协议百科</h1>
+      <p class="section-desc">从经典的 Shadowsocks 到现代 VLESS 与 sing-box，一页理清协议代际差异与客户端适配关系。</p>
+    </div>
+  </section>
+
+  <ProtocolEncyclopediaSection />
+
+  <section class="band-coral-soft paper-divider-top" style="padding: 52px 0;">
+    <div class="wrap">
+      <h2 class="section-title" style="margin-bottom: 20px;">协议专题文章</h2>
+      <div class="p-grid">
+        {protoArticles.map((post) => (
+          <article class="p-card">
+            <h3><a href={`/articles/${post.slug}/`}>{post.data.title}</a></h3>
+            <p>{post.data.description}</p>
+            <a href={`/articles/${post.slug}/`}>阅读协议全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .p-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .p-card {
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 12px 4px 12px 4px;
+    padding: 20px;
+  }
+  .p-card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+  .p-card h3 a { color: var(--graphite); }
+  .p-card p { margin: 0 0 12px; font-size: 0.88rem; color: var(--ink-soft); }
+  .p-card a { font-weight: 800; font-size: 0.86rem; }
+</style>

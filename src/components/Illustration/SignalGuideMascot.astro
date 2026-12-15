@@ -1,0 +1,76 @@
+---
+interface Props {
+  tip?: string;
+  title?: string;
+  mood?: 'guide' | 'tip' | 'search';
+}
+const {
+  title = '纸翼向导 · 小航提示',
+  tip = '点击任意线路节点或品牌邮票，即可查看完整核验资料与套餐对比。',
+  mood = 'guide',
+} = Astro.props;
+---
+<aside class="mascot-note" aria-label={title}>
+  <div class="mascot-note__avatar" aria-hidden="true">
+    <svg viewBox="0 0 88 88" width="68" height="68" fill="none">
+      <!-- Signal rings behind the origami guide -->
+      <circle cx="44" cy="44" r="38" fill="#FAF9F7" stroke="#414047" stroke-width="2.2" />
+      <circle cx="44" cy="44" r="31" fill="none" stroke="#F8B9BC" stroke-width="2" stroke-dasharray="5 4" />
+      <!-- Paper-plane origami signal guide character -->
+      <g class="anim-float">
+        <path d="M18 46L68 23L52 65L38 50L18 46Z" fill="#F27C83" stroke="#414047" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M68 23L38 50L39 62L46 54" fill="#F8B9BC" stroke="#414047" stroke-width="2" stroke-linejoin="round" />
+        <!-- Minimal geometric eyes & signal antenna -->
+        <circle cx="45" cy="41" r="2.2" fill="#414047" />
+        <circle cx="52" cy="38" r="2.2" fill="#414047" />
+        <path d="M47 45C49 46.8 51.5 46.2 52.5 44.5" stroke="#414047" stroke-width="1.8" stroke-linecap="round" />
+        {mood === 'search' ? (
+          <circle cx="24" cy="24" r="6" fill="#FAF9F7" stroke="#D95765" stroke-width="2.2" />
+        ) : (
+          <path d="M22 28C26 22 33 20 39 22" stroke="#D95765" stroke-width="2.2" stroke-linecap="round" />
+        )}
+      </g>
+    </svg>
+  </div>
+  <div class="mascot-note__body">
+    <div class="mascot-note__title">{title}</div>
+    <p class="mascot-note__text">{tip}</p>
+  </div>
+</aside>
+
+<style>
+  .mascot-note {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 16px 6px 16px 6px;
+    box-shadow: 5px 5px 0 rgba(217, 87, 101, 0.35);
+    max-width: 680px;
+  }
+  .mascot-note__avatar {
+    flex-shrink: 0;
+  }
+  .mascot-note__title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--coral-deep);
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+  .mascot-note__text {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--graphite);
+    line-height: 1.6;
+  }
+  @media (max-width: 520px) {
+    .mascot-note {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+</style>

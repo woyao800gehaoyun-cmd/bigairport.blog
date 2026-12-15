@@ -1,0 +1,304 @@
+---
+import type { AirportBrand } from '../../utils/airports';
+
+interface Props {
+  airports: AirportBrand[];
+  showFullTitle?: boolean;
+}
+const { airports, showFullTitle = true } = Astro.props;
+---
+<section class="archive-section band-gray" id="brand-archive" aria-labelledby="archive-heading">
+  <div class="wrap">
+    {showFullTitle && (
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" style="color: var(--coral-deep);">STAMP ARCHIVE · 邮票式品牌档案库</span>
+          <h2 id="archive-heading" class="section-title">机场品牌档案目录</h2>
+          <p class="section-desc">
+            采用邮票编号（NO.001 起）与档案标签检索机制。编号仅作档案收录标识，不代表客观测速或性能排名。
+          </p>
+        </div>
+        <a href="/airports/" class="btn btn-pearl">查看完整品牌数据库 →</a>
+      </div>
+    )}
+
+    <!-- Interactive Filter & Search Controls -->
+    <div class="archive-toolbar">
+      <div class="archive-search">
+        <label for="archive-search-input" class="sr-only">搜索机场品牌名称、套餐或优惠码</label>
+        <input
+          id="archive-search-input"
+          type="search"
+          placeholder="筛选品牌名称、套餐价格或优惠码（如：光年梯、年付、1T）..."
+          autocomplete="off"
+        />
+      </div>
+      <div class="archive-filters" role="group" aria-label="按计费方式筛选">
+        <button type="button" class="filter-chip is-active" data-billing-filter="all">全部形态</button>
+        <button type="button" class="filter-chip" data-billing-filter="年付">含年付小包</button>
+        <button type="button" class="filter-chip" data-billing-filter="月付">支持月付</button>
+        <button type="button" class="filter-chip" data-billing-filter="按量不限时">含不限时流量包</button>
+      </div>
+    </div>
+
+    <!-- Stamp-style Archive Grid -->
+    <div class="stamp-grid" id="archive-stamp-grid">
+      {airports.map((brand) => (
+        <article
+          class="stamp-card"
+          data-brand-search={`${brand.name} ${brand.tagline} ${brand.pricing} ${brand.promo_code || ''} ${brand.billing_type.join(' ')}`.toLowerCase()}
+          data-brand-billing={brand.billing_type.join(',')}
+        >
+          <div class="stamp-card__perforation">
+            <div class="stamp-card__top">
+              <span class="stamp-card__no num-display">{brand.archive_code}</span>
+              <span class="stamp-card__status">{brand.billing_type.join(' · ')}</span>
+            </div>
+
+            <div class="stamp-card__head">
+              <img src={brand.logo} alt={`${brand.name}邮票图标`} width="46" height="46" loading="lazy" />
+              <div>
+                <h3 class="stamp-card__name">
+                  <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+                </h3>
+                <div class="stamp-card__price">{brand.pricing}</div>
+              </div>
+            </div>
+
+            <p class="stamp-card__summary">{brand.tagline}</p>
+
+            <dl class="stamp-card__dl">
+              <div>
+                <dt>流量区间</dt>
+                <dd>{brand.traffic}</dd>
+              </div>
+              <div>
+                <dt>线路 / IP</dt>
+                <dd>{brand.route_type.join('/')} · {brand.ip_type.join('/')}</dd>
+              </div>
+              <div>
+                <dt>优惠码</dt>
+                <dd><code>{brand.promo_code || '无'}</code></dd>
+              </div>
+              <div>
+                <dt>核验日期</dt>
+                <dd>{brand.last_verified}</dd>
+              </div>
+            </dl>
+
+            <div class="stamp-card__foot">
+              <a href={`/airports/${brand.slug}/`} class="stamp-card__link">档案详情 →</a>
+              {brand.review_slug && (
+                <a href={`/articles/${brand.review_slug}/`} class="stamp-card__sublink">深度评测</a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p id="archive-empty-msg" class="archive-empty" hidden>
+      没有匹配当前筛选条件的品牌档案，请清空关键词或切换「全部形态」。
+    </p>
+  </div>
+</section>
+
+<script>
+  const searchInput = document.getElementById('archive-search-input') as HTMLInputElement | null;
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-billing-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#archive-stamp-grid .stamp-card');
+  const emptyMsg = document.getElementById('archive-empty-msg');
+
+  let activeBilling = 'all';
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const hay = card.dataset.brandSearch || '';
+      const billing = card.dataset.brandBilling || '';
+      const matchQ = !q || hay.includes(q);
+      const matchB = activeBilling === 'all' || billing.includes(activeBilling);
+      const show = matchQ && matchB;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (emptyMsg) emptyMsg.hidden = visible > 0;
+  }
+
+  searchInput?.addEventListener('input', applyFilter);
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeBilling = btn.dataset.billingFilter || 'all';
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      applyFilter();
+    });
+  });
+</script>
+
+<style>
+  .archive-section {
+    padding: 68px 0;
+  }
+  .archive-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 rgba(65, 64, 71, 0.12);
+  }
+  .archive-search {
+    flex: 1 1 280px;
+  }
+  .archive-search input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--graphite);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: var(--font-body);
+    background: #fff;
+  }
+  .archive-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-chip {
+    padding: 8px 14px;
+    border: 2px solid var(--graphite);
+    border-radius: 999px;
+    background: var(--gray-canvas);
+    color: var(--graphite);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .filter-chip.is-active,
+  .filter-chip:hover {
+    background: var(--coral);
+    color: var(--pearl);
+  }
+  .stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .stamp-card {
+    background: var(--pearl);
+    padding: 10px;
+    border: 2px solid var(--graphite);
+    box-shadow: 5px 5px 0 rgba(65, 64, 71, 0.14);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .stamp-card:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 7px 7px 0 var(--coral);
+  }
+  .stamp-card__perforation {
+    border: 2px dashed var(--coral);
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .stamp-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-ink);
+  }
+  .stamp-card__no {
+    font-size: 1.1rem;
+    color: var(--coral-deep);
+  }
+  .stamp-card__status {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    background: var(--coral-tint);
+    color: var(--graphite);
+    border-radius: 4px;
+  }
+  .stamp-card__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .stamp-card__head img {
+    border-radius: 8px;
+    border: 1.5px solid var(--graphite);
+  }
+  .stamp-card__name {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    margin: 0;
+  }
+  .stamp-card__name a {
+    color: var(--graphite);
+  }
+  .stamp-card__price {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--coral-deep);
+  }
+  .stamp-card__summary {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .stamp-card__dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+  }
+  .stamp-card__dl dt {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .stamp-card__dl dd {
+    margin: 2px 0 0;
+    font-weight: 700;
+    color: var(--graphite);
+  }
+  .stamp-card__foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+  .stamp-card__link {
+    color: var(--coral-deep);
+  }
+  .stamp-card__sublink {
+    color: var(--graphite);
+    background: var(--gray-canvas);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+  }
+  .archive-empty {
+    text-align: center;
+    padding: 28px;
+    background: var(--pearl);
+    border: 2px dashed var(--graphite);
+    font-weight: 700;
+  }
+</style>

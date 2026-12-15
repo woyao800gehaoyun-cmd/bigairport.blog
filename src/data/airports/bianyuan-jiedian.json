@@ -1,0 +1,53 @@
+{
+  "slug": "bianyuan-jiedian",
+  "name": "边缘节点",
+  "archive_code": "NO.005",
+  "logo": "/images/brands/bianyuan-jiedian.svg",
+  "tagline": "简洁直给的标准 100G 月付单档起步",
+  "description": "边缘节点主打「少而精」的产品结构，当前核验的基础套餐为 25 元/月/100G，不靠冗长套餐表制造选择困难，配合专属优惠码 xk808 适合需要标准 100G 月付的个人用户。",
+  "official_url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "register_url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "promo_code": "xk808",
+  "pricing": "月付 25元/月（100G，折前）",
+  "featured_plan": "基础套餐 25元/月（100G）",
+  "packages": [
+    {
+      "name": "基础套餐",
+      "price": "25元/月（折前）",
+      "traffic": "100G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": true
+    }
+  ],
+  "traffic": "100G/月",
+  "traffic_period": "按月重置",
+  "billing_type": ["月付"],
+  "route_type": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash（以官网面板为准）"],
+  "ip_type": ["待核验"],
+  "advantages": [
+    "100G 月度配额契合大多数个人办公、查资料与日常浏览消耗",
+    "套餐结构简单直接，结算可使用优惠码 xk808 降低实付月费"
+  ],
+  "limitations": [
+    "起步价 25 元/月高于 15–18 元档位品牌",
+    "目前核验资料中仅收录基础 100G 档，如需大流量或年付需以官网实时上架为准",
+    "线路类型、支持协议与 IP 属性待核验"
+  ],
+  "audience": [
+    "每月稳定使用 60G–100G、不想研究复杂档位表的上班族与开发者",
+    "愿意叠加优惠码 xk808 体验标准月付档的用户"
+  ],
+  "evidence_sources": [
+    "项目授权品牌资料库（2026-12-12 核对套餐表、注册入口与优惠码 xk808）"
+  ],
+  "verification_status": "部分核验（套餐与入口已核验，底层线路与IP待核验）",
+  "last_verified": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "display_order": 5,
+  "promotion_status": "合作推广序列第 5 位（非客观测速排名）",
+  "cta_enabled": true,
+  "review_slug": "review-bianyuan-jiedian"
+}

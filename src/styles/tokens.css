@@ -1,0 +1,49 @@
+/* ==========================================================================
+   bigairport.blog | 机场大观 — Design Tokens
+   Theme: Coral Pink × Light Gray | Illustrated Network Guide × Paper Collage
+   ========================================================================== */
+
+:root {
+  /* Core Palette (55% Light Gray & Pearl White, 35% Coral & Light Coral, 10% Graphite) */
+  --coral: #F27C83;
+  --coral-light: #F8B9BC;
+  --coral-deep: #D95765;
+  --coral-tint: #FCE8E9;
+  --gray-canvas: #E9EAEC;
+  --pearl: #FAF9F7;
+  --graphite: #414047;
+  --muted: #85858B;
+  --ink-soft: #5D5C64;
+  --border-ink: rgba(65, 64, 71, 0.18);
+  --border-strong: #414047;
+
+  /* Typography */
+  --font-display: 'Smiley Sans', '得意黑', 'ZCOOL XiaoWei', 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'Fraunces', 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Paper Collage Shadows */
+  --shadow-paper: 5px 5px 0 rgba(65, 64, 71, 0.14);
+  --shadow-paper-coral: 6px 6px 0 #D95765;
+  --shadow-paper-ink: 5px 5px 0 #414047;
+  --shadow-soft: 0 12px 32px rgba(65, 64, 71, 0.08);
+  --shadow-lifted: 8px 8px 0 rgba(65, 64, 71, 0.18);
+
+  /* Radii (varied organic editorial radii — NOT uniform SaaS cards) */
+  --radius-tag: 999px;
+  --radius-paper: 4px;
+  --radius-cut: 16px 4px 18px 6px;
+  --radius-stamp: 2px;
+  --radius-panel: 20px;
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-narrow: 860px;
+  --header-h: 72px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-med: 320ms;
+}

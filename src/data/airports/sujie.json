@@ -1,0 +1,86 @@
+{
+  "slug": "sujie",
+  "name": "速界",
+  "archive_code": "NO.004",
+  "logo": "/images/brands/sujie.svg",
+  "tagline": "规整五档纯月付阶梯，25元极速版给足 130G",
+  "description": "速界采用结构非常规整的五档纯月付梯度：从 15 元/50G 入门，经由 25 元/130G 极速版、50 元/260G 超速版、99 元/550G 光速版直达 200 元/1T 跃迁版，支持优惠码 sujie888。",
+  "official_url": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "register_url": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "promo_code": "sujie888",
+  "pricing": "月付 15元/月起｜极速版 25元/130G（折前）",
+  "featured_plan": "极速版 25元/月（130G）｜基础 15元/50G",
+  "packages": [
+    {
+      "name": "基础套餐",
+      "price": "15元/月（折前）",
+      "traffic": "50G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "极速版",
+      "price": "25元/月（折前）",
+      "traffic": "130G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": true
+    },
+    {
+      "name": "超速版",
+      "price": "50元/月（折前）",
+      "traffic": "260G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "光速版",
+      "price": "99元/月（折前）",
+      "traffic": "550G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "跃迁版",
+      "price": "200元/月（折前）",
+      "traffic": "1T/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    }
+  ],
+  "traffic": "50G/月 – 1T/月",
+  "traffic_period": "按月重置",
+  "billing_type": ["月付"],
+  "route_type": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash（以官网面板为准）"],
+  "ip_type": ["待核验"],
+  "advantages": [
+    "15 元/50G 低门槛起步，方便新手月付试水",
+    "极速版 25 元提供 130G 月流量，冗余度优于常见 25 元/100G 档",
+    "从 50G 到 1T 呈近似倍增阶梯，支持优惠码 sujie888"
+  ],
+  "limitations": [
+    "260G 档（50元）与 1T 档（200元）折前标价在同档位中偏高",
+    "无百元级年付小包及不限时流量包",
+    "线路类型、支持协议与 IP 属性待核验"
+  ],
+  "audience": [
+    "每月消耗 100G–130G、看重 25 元主力档的个人办公与学习用户",
+    "习惯按月付费、希望先 15 元体验再决定是否升档的人群"
+  ],
+  "evidence_sources": [
+    "项目授权品牌资料库（2026-12-12 核对套餐表、注册入口与优惠码 sujie888）"
+  ],
+  "verification_status": "部分核验（套餐与入口已核验，底层线路与IP待核验）",
+  "last_verified": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "display_order": 4,
+  "promotion_status": "合作推广序列第 4 位（非客观测速排名）",
+  "cta_enabled": true,
+  "review_slug": "review-sujie"
+}

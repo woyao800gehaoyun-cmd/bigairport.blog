@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SignalGuideMascot from '../components/Illustration/SignalGuideMascot.astro';
+---
+<BaseLayout
+  title="页面未找到 (404)｜机场大观"
+  description="你访问的页面不存在或已迁移，请返回机场大观首页或浏览品牌数据库与线路图鉴。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="band-pearl" style="padding: 72px 0; text-align: center;">
+    <div class="wrap-narrow">
+      <div class="num-display" style="font-size: 5rem; color: var(--coral); line-height: 1;">404</div>
+      <h1 class="section-title" style="margin: 12px 0;">纸飞机偏离了航线</h1>
+      <p class="section-desc" style="margin: 0 auto 28px;">
+        你要找的页面可能已更名或移动。可以直接返回首页，或按 Ctrl+K 搜索你关心的机场品牌与教程。
+      </p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/airports/" class="btn btn-pearl">浏览品牌数据库</a>
+        <a href="/articles/" class="btn btn-ghost">查看全部文章</a>
+      </div>
+      <div style="display: flex; justify-content: center;">
+        <SignalGuideMascot
+          mood="search"
+          title="小航带路"
+          tip="如果你想找品牌目录请访问 /airports/，想看年度推荐请访问 /recommend/。"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

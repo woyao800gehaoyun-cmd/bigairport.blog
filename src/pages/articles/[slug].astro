@@ -1,0 +1,386 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SignalGuideMascot from '../../components/Illustration/SignalGuideMascot.astro';
+import { getCollection } from 'astro:content';
+import { getAirportBySlug } from '../../utils/airports';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, allArticles: articles },
+  }));
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await entry.render();
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const linkedBrand = entry.data.brandSlug ? getAirportBySlug(entry.data.brandSlug) : undefined;
+
+const related = allArticles
+  .filter((a) => a.slug !== entry.slug && (a.data.category === entry.data.category || a.data.featured))
+  .slice(0, 6);
+
+const pageUrl = `https://bigairport.blog/articles/${entry.slug}/`;
+const schemas: Record<string, any>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+      { '@type': 'ListItem', position: 2, name: '全部文章', item: 'https://bigairport.blog/articles/' },
+      { '@type': 'ListItem', position: 3, name: entry.data.title, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updatedAt,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: '机场大观编辑部' },
+    publisher: {
+      '@type': 'Organization',
+      name: '机场大观',
+      logo: { '@type': 'ImageObject', url: 'https://bigairport.blog/favicon.svg' },
+    },
+  },
+];
+
+if (entry.data.faq && entry.data.faq.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+
+const seoTitle = entry.data.seoTitle || `${entry.data.title}｜机场大观`;
+---
+<BaseLayout
+  title={seoTitle}
+  description={entry.data.description}
+  canonicalPath={`/articles/${entry.slug}/`}
+  ogType="article"
+  jsonLd={schemas}
+  updatedAt={entry.data.updatedAt}
+>
+  <!-- Reading Progress Bar -->
+  <div class="read-progress" aria-hidden="true">
+    <div id="read-progress-bar" class="read-progress__bar"></div>
+  </div>
+
+  <article>
+    <header class="article-hero band-coral-soft">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span>
+          <a href="/articles/">全部文章</a><span>/</span>
+          <span>{entry.data.category}</span>
+        </nav>
+
+        <div class="article-hero__tags">
+          <span class="stamp-badge stamp-badge--coral">{entry.data.category}</span>
+          <span class="stamp-badge">核心主题：{entry.data.primaryKeyword}</span>
+          <span class="article-hero__date">最后更新：{entry.data.updatedAt} · 约 {entry.data.readingMinutes} 分钟阅读</span>
+        </div>
+
+        <h1 class="article-hero__title">{entry.data.title}</h1>
+        <p class="article-hero__lead">{entry.data.description}</p>
+      </div>
+    </header>
+
+    <div class="band-pearl" style="padding: 44px 0 64px;">
+      <div class="wrap article-layout">
+        <!-- Main Content -->
+        <div class="article-main">
+          {linkedBrand && (
+            <div class="brand-inline-card">
+              <div>
+                <span class="tape-label">关联核验档案 · {linkedBrand.archive_code}</span>
+                <h3>{linkedBrand.name} — {linkedBrand.pricing}</h3>
+                <p>{linkedBrand.featured_plan}（优惠码：<code>{linkedBrand.promo_code || '无'}</code>，核验日期：{linkedBrand.last_verified}）</p>
+              </div>
+              <div class="brand-inline-card__btns">
+                <a href={`/airports/${linkedBrand.slug}/`} class="btn btn-pearl">查看品牌档案</a>
+                {linkedBrand.cta_enabled && (
+                  <a
+                    href={linkedBrand.register_url}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="btn btn-primary"
+                  >
+                    官方注册入口 ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          {entry.data.faq && entry.data.faq.length > 0 && (
+            <section class="article-faq" aria-labelledby="article-faq-heading">
+              <h2 id="article-faq-heading">常见问题解答（FAQ）</h2>
+              <div class="article-faq__list">
+                {entry.data.faq.map((item, idx) => (
+                  <details class="article-faq__item" open={idx === 0}>
+                    <summary>{item.q}</summary>
+                    <p>{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div style="margin-top: 32px;">
+            <SignalGuideMascot
+              title="文章核验与纠错说明"
+              tip={`本文最后修订于 ${entry.data.updatedAt}。如发现套餐价格调整或客户端界面更新，欢迎通过「纠错与核验」页面反馈。`}
+            />
+          </div>
+        </div>
+
+        <!-- Sticky TOC & Related Sidebar -->
+        <aside class="article-aside">
+          {toc.length > 0 && (
+            <nav class="toc-box" aria-label="文章目录">
+              <h2 class="toc-box__title">文章目录</h2>
+              <ul class="toc-box__list">
+                {toc.map((h) => (
+                  <li class={`toc-depth-${h.depth}`}>
+                    <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          <div class="related-box">
+            <h2 class="toc-box__title">相关延伸阅读</h2>
+            <ul class="related-list">
+              {related.map((post) => (
+                <li>
+                  <a href={`/articles/${post.slug}/`}>{post.data.title}</a>
+                </li>
+              ))}
+            </ul>
+            <a href="/recommend/" class="btn btn-primary" style="width: 100%; margin-top: 12px; font-size: 0.85rem;">
+              返回 2026–2027 机场推荐
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const bar = document.getElementById('read-progress-bar');
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!bar) return;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    },
+    { passive: true }
+  );
+
+  // TOC Scroll Spy
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+  const headingEls = Array.from(tocLinks)
+    .map((l) => document.getElementById(l.dataset.tocLink || ''))
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  if (headingEls.length > 0 && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.dataset.tocLink === id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-90px 0px -70% 0px' }
+    );
+    headingEls.forEach((el) => obs.observe(el));
+  }
+</script>
+
+<style>
+  .read-progress {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(65, 64, 71, 0.1);
+    z-index: 55;
+  }
+  .read-progress__bar {
+    height: 100%;
+    width: 0%;
+    background: var(--coral-deep);
+    transition: width 60ms linear;
+  }
+  .article-hero {
+    padding: 38px 0 42px;
+    border-bottom: 2px solid var(--graphite);
+  }
+  .article-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .article-hero__date {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .article-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+    line-height: 1.2;
+    margin: 0 0 12px;
+    max-width: 28ch;
+  }
+  .article-hero__lead {
+    margin: 0;
+    font-size: 1.02rem;
+    max-width: 68ch;
+    color: var(--ink-soft);
+  }
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 36px;
+    align-items: start;
+  }
+  .brand-inline-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--coral-tint);
+    border: 2px solid var(--graphite);
+    border-radius: 14px 4px 14px 4px;
+    margin-bottom: 26px;
+  }
+  .brand-inline-card h3 { margin: 8px 0 4px; font-size: 1.15rem; }
+  .brand-inline-card p { margin: 0; font-size: 0.88rem; }
+  .brand-inline-card__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .article-faq {
+    margin-top: 38px;
+    padding-top: 24px;
+    border-top: 2px dashed rgba(65, 64, 71, 0.25);
+  }
+  .article-faq h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin: 0 0 14px;
+  }
+  .article-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .article-faq__item {
+    background: var(--gray-canvas);
+    border: 2px solid var(--graphite);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .article-faq__item summary {
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .article-faq__item p {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .article-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .toc-box,
+  .related-box {
+    background: var(--gray-canvas);
+    border: 2px solid var(--graphite);
+    border-radius: 14px 4px 14px 4px;
+    padding: 18px;
+    box-shadow: 4px 4px 0 rgba(65, 64, 71, 0.12);
+  }
+  .toc-box__title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin: 0 0 10px;
+  }
+  .toc-box__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  .toc-depth-3 { padding-left: 12px; font-size: 0.8rem; }
+  .toc-box__list a {
+    color: var(--ink-soft);
+    display: block;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+  .toc-box__list a:hover,
+  .toc-box__list a.is-active {
+    background: var(--coral);
+    color: var(--pearl);
+    font-weight: 700;
+  }
+  .related-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+  .related-list a {
+    color: var(--graphite);
+    font-weight: 600;
+  }
+  .related-list a:hover { color: var(--coral-deep); }
+  @media (max-width: 980px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    .article-aside {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllAirports } from '../../utils/airports';
+
+const airports = getAllAirports();
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+    { '@type': 'ListItem', position: 2, name: '2026–2027年梯子推荐', item: 'https://bigairport.blog/tizi/' },
+  ],
+};
+---
+<BaseLayout
+  title="2026–2027年梯子推荐专题：订阅制机场梯子与全平台搭配｜机场大观"
+  description="机场大观第二核心专题：2026–2027年梯子推荐，系统梳理订阅制机场梯子与传统单体工具的区别、套餐预算规划、线路原理以及全平台客户端搭配方案。"
+  canonicalPath="/tizi/"
+  jsonLd={breadcrumbLd}
+  updatedAt="2026-12-15"
+>
+  <section class="band-coral" style="padding: 46px 0; border-bottom: 3px solid var(--graphite);">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航" style="color: var(--pearl);">
+        <a href="/" style="color: var(--pearl);">首页</a><span>/</span><span>2026–2027年梯子推荐</span>
+      </nav>
+      <span class="stamp-badge">第二核心专题 · 2026–2027</span>
+      <h1 class="section-title" style="color: var(--pearl); margin-top: 12px;">2026–2027年梯子推荐</h1>
+      <p class="section-desc" style="color: var(--pearl); opacity: 0.96;">
+        相比传统封闭式单客户端软件，「机场订阅 + 开源通用客户端」已经成为 2026–2027 年跨设备、高性价比与分流可控的主流梯子方案。
+      </p>
+      <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="/articles/tizi-recommend-2026-2027/" class="btn btn-pearl">阅读万字《梯子推荐完整指南》</a>
+        <a href="/clients/" class="btn btn-pearl">挑选对应设备客户端</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-pearl" style="padding: 52px 0;">
+    <div class="wrap">
+      <h2 class="section-title" style="margin-bottom: 16px;">核验机场梯子速览表</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>档案编号</th>
+              <th>品牌名称</th>
+              <th>主推套餐（折前）</th>
+              <th>计费形态</th>
+              <th>专属优惠码</th>
+              <th>详情与评测</th>
+            </tr>
+          </thead>
+          <tbody>
+            {airports.map((b) => (
+              <tr>
+                <td><strong class="num-display">{b.archive_code}</strong></td>
+                <td><a href={`/airports/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                <td>{b.featured_plan}</td>
+                <td>{b.billing_type.join(' / ')}</td>
+                <td><code>{b.promo_code || '-'}</code></td>
+                <td>
+                  <a href={`/airports/${b.slug}/`}>品牌档案</a>
+                  {b.review_slug && <> · <a href={`/articles/${b.review_slug}/`}>深度评测</a></>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin: 40px 0 16px;">梯子选购四步核查清单</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="num-display step-num">01</span>
+          <h3>确认设备与客户端</h3>
+          <p>先确定你的主力设备是 Windows、Mac、Android、iOS 还是 Linux，优先选择支持 Clash Verge、Shadowrocket、v2rayNG 或 sing-box 订阅的服务。</p>
+          <a href="/clients/">进入客户端中心 →</a>
+        </div>
+        <div class="step-card">
+          <span class="num-display step-num">02</span>
+          <h3>估算月度真实流量</h3>
+          <p>查资料与文字办公每月 30G–60G 足够；含高清视频流媒体建议 150G–300G；多设备家庭或重度云同步看 500G–1.2T。</p>
+          <a href="/articles/airport-pricing-traffic-guide/">查看流量计费指南 →</a>
+        </div>
+        <div class="step-card">
+          <span class="num-display step-num">03</span>
+          <h3>理解线路与IP边界</h3>
+          <p>看懂中转、BGP、直连、IPLC 与原生/住宅/机房 IP 的概念区别，不被营销话术误导。</p>
+          <a href="/routes/">查看动态线路图鉴 →</a>
+        </div>
+        <div class="step-card">
+          <span class="num-display step-num">04</span>
+          <h3>先小额验证再续费</h3>
+          <p>首次购买尽量选低价月付档测试本地宽带晚高峰表现，确认顺手后再考虑升档或年付。</p>
+          <a href="/faq/">查看常见排障指南 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .step-card {
+    background: var(--gray-canvas);
+    border: 2px solid var(--graphite);
+    border-radius: 14px 4px 14px 4px;
+    padding: 20px;
+  }
+  .step-num {
+    font-size: 1.8rem;
+    color: var(--coral-deep);
+  }
+  .step-card h3 {
+    margin: 6px 0 8px;
+  }
+  .step-card p {
+    margin: 0 0 10px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .step-card a {
+    font-weight: 800;
+    font-size: 0.86rem;
+  }
+  @media (max-width: 720px) {
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

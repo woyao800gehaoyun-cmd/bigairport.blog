@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SignalGuideMascot from '../../components/Illustration/SignalGuideMascot.astro';
+---
+<BaseLayout
+  title="全站搜索｜机场大观"
+  description="使用 Pagefind 极速检索机场大观全部品牌档案、线路图鉴、协议百科与全平台客户端教程。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <section class="band-coral-soft" style="padding: 40px 0; border-bottom: 2px solid var(--graphite);">
+    <div class="wrap-narrow">
+      <h1 class="section-title">全站搜索</h1>
+      <p class="section-desc">支持搜索品牌名（如光年梯、极连云）、线路（中转、BGP、IPLC）、协议（VLESS、Trojan、sing-box）与客户端（Clash Verge、Shadowrocket）。</p>
+      <div style="margin-top: 18px;">
+        <input
+          id="pagefind-page-input"
+          type="search"
+          placeholder="输入关键词回车或直接键入检索..."
+          style="width: 100%; padding: 14px 16px; border: 2px solid var(--graphite); border-radius: 10px; font-size: 1rem;"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="band-pearl" style="padding: 44px 0; min-height: 45vh;">
+    <div class="wrap-narrow">
+      <div id="pagefind-page-results" style="display: flex; flex-direction: column; gap: 12px;">
+        <SignalGuideMascot
+          mood="search"
+          title="小航搜索向导"
+          tip="在上方输入框键入任意关键词，即可实时检索全站文章正文与品牌档案。"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('pagefind-page-input') as HTMLInputElement | null;
+  const out = document.getElementById('pagefind-page-results');
+  let pf: any = null;
+
+  async function initPf() {
+    if (pf) return pf;
+    try {
+      const path = '/pagefind/pagefind.js';
+      pf = await import(/* @vite-ignore */ path);
+      await pf.init();
+      return pf;
+    } catch {
+      return null;
+    }
+  }
+
+  async function doSearch(q: string) {
+    if (!out) return;
+    if (!q.trim()) return;
+    const mod = await initPf();
+    if (!mod) {
+      out.innerHTML = '<p>搜索索引尚未构建，请运行 <code>npm run build</code> 后在预览或生产环境使用。</p>';
+      return;
+    }
+    const res = await mod.search(q);
+    if (!res.results.length) {
+      out.innerHTML = `<p>未找到与「${q.replace(/</g, '&lt;')}」匹配的内容，建议尝试更简短的关键词。</p>`;
+      return;
+    }
+    const items = await Promise.all(res.results.slice(0, 20).map((r: any) => r.data()));
+    out.innerHTML = items
+      .map(
+        (item: any) => `
+        <a class="search-hit" href="${item.url}">
+          <div class="search-hit__title">${item.meta?.title || item.url}</div>
+          <div class="search-hit__excerpt">${item.excerpt || ''}</div>
+        </a>`
+      )
+      .join('');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q');
+  if (initialQ && input) {
+    input.value = initialQ;
+    doSearch(initialQ);
+  }
+  input?.addEventListener('input', () => doSearch(input.value));
+</script>

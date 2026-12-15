@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandStampArchive from '../../components/AirportArchive/BrandStampArchive.astro';
+import { getAllAirports } from '../../utils/airports';
+
+const airports = getAllAirports();
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+    { '@type': 'ListItem', position: 2, name: '品牌数据库', item: 'https://bigairport.blog/airports/' },
+  ],
+};
+---
+<BaseLayout
+  title="机场品牌数据库：2026–2027年机场品牌大全与套餐核验档案｜机场大观"
+  description="机场大观可扩展品牌数据库：汇总全部已核验机场品牌的套餐档位、流量重置周期、优惠码、计费方式与官方注册入口，支持实时搜索与筛选。"
+  canonicalPath="/airports/"
+  jsonLd={breadcrumbLd}
+  updatedAt="2026-12-15"
+>
+  <section class="band-coral" style="padding: 40px 0; border-bottom: 3px solid var(--graphite);">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航" style="color: var(--pearl);">
+        <a href="/" style="color: var(--pearl);">首页</a><span>/</span><span>品牌数据库</span>
+      </nav>
+      <span class="stamp-badge">动态数据驱动 · 无限扩展</span>
+      <h1 class="section-title" style="color: var(--pearl); margin-top: 12px;">机场品牌数据库（当前收录 {airports.length} 家）</h1>
+      <p class="section-desc" style="color: var(--pearl); opacity: 0.96;">
+        每个品牌对应独立结构化档案文件，区分官方公开信息、编辑研判与待核验字段。支持实时搜索与计费形态筛选。
+      </p>
+    </div>
+  </section>
+
+  <BrandStampArchive airports={airports} showFullTitle={false} />
+
+  <section id="plans-overview" class="band-pearl paper-divider-top" style="padding: 52px 0;">
+    <div class="wrap">
+      <h2 class="section-title" style="margin-bottom: 14px;">全品牌套餐与优惠码核验总表</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐档位数量</th>
+              <th>核验代表套餐（折前）</th>
+              <th>流量周期</th>
+              <th>优惠码</th>
+              <th>最后核验</th>
+            </tr>
+          </thead>
+          <tbody>
+            {airports.map((b) => (
+              <tr>
+                <td><a href={`/airports/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                <td>{b.packages.length} 档</td>
+                <td>{b.featured_plan}</td>
+                <td>{b.traffic_period}</td>
+                <td><code>{b.promo_code || '-'}</code></td>
+                <td>{b.last_verified}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

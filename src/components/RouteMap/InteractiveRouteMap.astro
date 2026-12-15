@@ -1,0 +1,358 @@
+---
+import { routeConcepts } from '../../data/categories/topics';
+---
+<section class="route-map-section band-pearl paper-divider-top" id="route-map" aria-labelledby="route-map-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker" style="color: var(--coral-deep);">INTERACTIVE CONCEPT MAP · 动态线路图鉴</span>
+        <h2 id="route-map-heading" class="section-title">交互式动态线路地图</h2>
+        <p class="section-desc">
+          点击地图中的任意线路节点，切换查看中转、BGP、直连、IPLC 与 IEPL 的传输逻辑、适用场景与核验要点。
+        </p>
+      </div>
+      <a href="/routes/" class="btn btn-pearl">进入完整线路图鉴 →</a>
+    </div>
+
+    <div class="route-map-shell">
+      <!-- Interactive SVG Conceptual Map -->
+      <div class="route-map-canvas">
+        <div class="route-map-disclaimer">
+          <strong>概念图说明：</strong>本图为网络路由原理教学示意图，不代表本站收录的任意真实机场底层拓扑。
+        </div>
+
+        <svg
+          viewBox="0 0 880 340"
+          class="route-map-svg"
+          role="img"
+          aria-label="中转线路、BGP线路、直连线路、IPLC与IEPL概念交互线路地图"
+        >
+          <!-- Paper map grid -->
+          <rect x="8" y="8" width="864" height="324" rx="18" fill="#FAF9F7" stroke="#414047" stroke-width="2.4" />
+          <path d="M 80 175 L 800 175" stroke="#E9EAEC" stroke-width="1.5" stroke-dasharray="4 4" />
+          <path d="M 440 28 L 440 312" stroke="#E9EAEC" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- Zone Labels -->
+          <rect x="26" y="24" width="128" height="28" rx="14" fill="#E9EAEC" stroke="#414047" stroke-width="1.5" />
+          <text x="90" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#414047">本地宽带出发点</text>
+
+          <rect x="366" y="24" width="148" height="28" rx="14" fill="#FCE8E9" stroke="#D95765" stroke-width="1.5" />
+          <text x="440" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#D95765">跨境传输方式分流</text>
+
+          <rect x="734" y="24" width="118" height="28" rx="14" fill="#F27C83" stroke="#414047" stroke-width="1.5" />
+          <text x="793" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#FAF9F7">海外目标服务</text>
+
+          <!-- Origin User Node -->
+          <g transform="translate(86, 175)">
+            <rect x="-34" y="-22" width="68" height="44" rx="10" fill="#414047" />
+            <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#FAF9F7">用户设备</text>
+          </g>
+
+          <!-- Destination Node -->
+          <g transform="translate(806, 155)">
+            <rect x="-36" y="-22" width="72" height="44" rx="10" fill="#F27C83" stroke="#414047" stroke-width="2" />
+            <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#FAF9F7">目标站点</text>
+          </g>
+
+          <!-- Animated dashed concept links -->
+          <path d="M 120 170 Q 175 135 245 125 T 430 80 T 640 120 T 770 150" fill="none" stroke="#D95765" stroke-width="2.6" stroke-dasharray="8 6" class="anim-dash" />
+          <path d="M 120 175 Q 165 225 210 245 Q 480 295 770 165" fill="none" stroke="#85858B" stroke-width="2.2" stroke-dasharray="6 6" class="anim-dash" />
+          <path d="M 245 125 Q 490 215 750 225 L 795 177" fill="none" stroke="#F27C83" stroke-width="2.4" stroke-dasharray="9 6" class="anim-dash" />
+
+          <!-- Clickable Route Concept Nodes -->
+          {routeConcepts.map((route, idx) => (
+            <g
+              class={`map-node ${idx === 0 ? 'is-active' : ''}`}
+              data-route-id={route.id}
+              transform={`translate(${route.nodeCoords.x}, ${route.nodeCoords.y})`}
+              role="button"
+              tabindex="0"
+              aria-label={`查看${route.name}详情`}
+            >
+              <circle r="26" class="map-node__halo" />
+              <circle r="15" class="map-node__dot" />
+              <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#FAF9F7">
+                0{idx + 1}
+              </text>
+              <g transform="translate(0, 32)">
+                <rect x="-46" y="-12" width="92" height="24" rx="12" class="map-node__pill" />
+                <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#414047">
+                  {route.name}
+                </text>
+              </g>
+            </g>
+          ))}
+        </svg>
+
+        <!-- Accessible quick selector pills -->
+        <div class="route-pill-bar" role="tablist" aria-label="选择线路类型">
+          {routeConcepts.map((route, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class={`route-pill ${idx === 0 ? 'is-active' : ''}`}
+              data-route-btn={route.id}
+            >
+              {route.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Detail Inspector Panel -->
+      <div class="route-detail-panel">
+        {routeConcepts.map((route, idx) => (
+          <article
+            class={`route-detail ${idx === 0 ? 'is-active' : ''}`}
+            data-route-panel={route.id}
+            hidden={idx !== 0}
+          >
+            <div class="route-detail__top">
+              <span class="stamp-badge stamp-badge--coral">{route.tag}</span>
+              <span class="route-detail__code num-display">ROUTE 0{idx + 1}</span>
+            </div>
+            <h3 class="route-detail__title">{route.name}</h3>
+            <p class="route-detail__summary">{route.summary}</p>
+
+            <div class="route-detail__block">
+              <h4>结构路径</h4>
+              <p class="route-detail__path">{route.structure}</p>
+            </div>
+
+            <div class="route-detail__block">
+              <h4>适用场景</h4>
+              <p>{route.scenarios}</p>
+            </div>
+
+            <div class="route-detail__cols">
+              <div>
+                <h4>主要优势</h4>
+                <ul>
+                  {route.pros.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h4>局限与注意</h4>
+                <ul>
+                  {route.cons.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </div>
+
+            <p class="route-detail__verify">{route.verificationNote}</p>
+
+            <a href={route.articleHref} class="btn btn-primary" style="width: 100%;">
+              阅读《{route.name}完整解析》→
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const routeBtns = document.querySelectorAll<HTMLElement>('[data-route-btn]');
+  const routeNodes = document.querySelectorAll<SVGGElement>('[data-route-id]');
+  const routePanels = document.querySelectorAll<HTMLElement>('[data-route-panel]');
+
+  function selectRoute(id: string) {
+    routeBtns.forEach((btn) => {
+      const active = btn.dataset.routeBtn === id;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    routeNodes.forEach((node) => {
+      node.classList.toggle('is-active', node.dataset.routeId === id);
+    });
+    routePanels.forEach((panel) => {
+      const active = panel.dataset.routePanel === id;
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    });
+  }
+
+  routeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.routeBtn) selectRoute(btn.dataset.routeBtn);
+    });
+  });
+
+  routeNodes.forEach((node) => {
+    const activate = () => {
+      if (node.dataset.routeId) selectRoute(node.dataset.routeId);
+    };
+    node.addEventListener('click', activate);
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+</script>
+
+<style>
+  .route-map-section {
+    padding: 68px 0;
+  }
+  .route-map-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .route-map-canvas {
+    background: var(--gray-canvas);
+    border: 2px solid var(--graphite);
+    border-radius: 18px 6px 18px 6px;
+    padding: 16px;
+    box-shadow: var(--shadow-paper);
+  }
+  .route-map-disclaimer {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    background: var(--pearl);
+    border-left: 4px solid var(--coral);
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .route-map-svg {
+    width: 100%;
+    height: auto;
+  }
+  .map-node {
+    cursor: pointer;
+    outline: none;
+  }
+  .map-node__halo {
+    fill: #F8B9BC;
+    opacity: 0.25;
+    transition: opacity 200ms ease, transform 200ms ease;
+  }
+  .map-node__dot {
+    fill: #414047;
+    stroke: #FAF9F7;
+    stroke-width: 3;
+    transition: fill 200ms ease;
+  }
+  .map-node__pill {
+    fill: #FAF9F7;
+    stroke: #414047;
+    stroke-width: 1.8;
+    transition: fill 200ms ease;
+  }
+  .map-node:hover .map-node__dot,
+  .map-node.is-active .map-node__dot {
+    fill: #D95765;
+  }
+  .map-node.is-active .map-node__halo {
+    opacity: 0.65;
+  }
+  .map-node.is-active .map-node__pill {
+    fill: #F8B9BC;
+  }
+  .route-pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .route-pill {
+    padding: 8px 14px;
+    border: 2px solid var(--graphite);
+    background: var(--pearl);
+    color: var(--graphite);
+    font-weight: 700;
+    font-size: 0.86rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: background 160ms ease, transform 160ms ease;
+  }
+  .route-pill:hover,
+  .route-pill.is-active {
+    background: var(--coral);
+    color: var(--pearl);
+    transform: translateY(-1px);
+  }
+  .route-detail-panel {
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 6px 18px 6px 18px;
+    padding: 24px;
+    box-shadow: 6px 6px 0 var(--coral-light);
+  }
+  .route-detail__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .route-detail__code {
+    color: var(--coral-deep);
+    font-size: 0.95rem;
+  }
+  .route-detail__title {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    margin: 0 0 8px;
+  }
+  .route-detail__summary {
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .route-detail__block {
+    margin-bottom: 14px;
+  }
+  .route-detail__block h4,
+  .route-detail__cols h4 {
+    margin: 0 0 6px;
+    font-size: 0.86rem;
+    color: var(--coral-deep);
+    letter-spacing: 0.04em;
+  }
+  .route-detail__block p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .route-detail__path {
+    background: var(--gray-canvas);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem !important;
+  }
+  .route-detail__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .route-detail__cols ul {
+    margin: 0;
+    padding-left: 1.15em;
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+  .route-detail__verify {
+    font-size: 0.82rem;
+    padding: 10px 12px;
+    background: var(--coral-tint);
+    border-left: 3px solid var(--coral-deep);
+    margin: 0 0 16px;
+    color: var(--graphite);
+  }
+  @media (max-width: 960px) {
+    .route-map-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .route-detail__cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

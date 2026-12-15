@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllAirports } from '../../utils/airports';
+
+const airports = getAllAirports();
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+    { '@type': 'ListItem', position: 2, name: '品牌对比', item: 'https://bigairport.blog/compare/' },
+  ],
+};
+---
+<BaseLayout
+  title="机场品牌对比工具：2026–2027套餐、流量与优惠码横向对照｜机场大观"
+  description="自由勾选两家或多家机场品牌，逐项对比年付小包、月付起步价、大流量档位、不限时流量包、优惠码与核验状态。"
+  canonicalPath="/compare/"
+  jsonLd={breadcrumbLd}
+  updatedAt="2026-12-15"
+>
+  <section class="band-coral-soft" style="padding: 40px 0; border-bottom: 2px solid var(--graphite);">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>品牌对比</span>
+      </nav>
+      <span class="stamp-badge stamp-badge--coral">交互式横向对比</span>
+      <h1 class="section-title" style="margin-top: 12px;">机场品牌与套餐对比</h1>
+      <p class="section-desc">勾选下方品牌（默认全选），实时筛选对比表中展示的品牌列。</p>
+      <div class="compare-toggles" role="group" aria-label="选择要对比的机场品牌">
+        {airports.map((b) => (
+          <label class="compare-check">
+            <input type="checkbox" checked data-compare-slug={b.slug} />
+            <span>{b.name}（{b.archive_code}）</span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-pearl" style="padding: 48px 0;">
+    <div class="wrap">
+      <div class="table-scroll">
+        <table id="compare-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              {airports.map((b) => (
+                <th data-col-slug={b.slug}>
+                  <a href={`/airports/${b.slug}/`} style="color: var(--pearl); text-decoration: underline;">
+                    {b.name}
+                  </a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>价格区间（折前）</strong></td>
+              {airports.map((b) => <td data-col-slug={b.slug}>{b.pricing}</td>)}
+            </tr>
+            <tr>
+              <td><strong>核验主推套餐</strong></td>
+              {airports.map((b) => <td data-col-slug={b.slug}><strong>{b.featured_plan}</strong></td>)}
+            </tr>
+            <tr>
+              <td><strong>计费形态</strong></td>
+              {airports.map((b) => <td data-col-slug={b.slug}>{b.billing_type.join(' / ')}</td>)}
+            </tr>
+            <tr>
+              <td><strong>流量区间</strong></td>
+              {airports.map((b) => <td data-col-slug={b.slug}>{b.traffic}</td>)}
+            </tr>
+            <tr>
+              <td><strong>专属优惠码</strong></td>
+              {airports.map((b) => <td data-col-slug={b.slug}><code>{b.promo_code || '-'}</code></td>)}
+            </tr>
+            <tr>
+              <td><strong>线路 / 协议 / IP</strong></td>
+              {airports.map((b) => (
+                <td data-col-slug={b.slug}>{b.route_type.join('/')} · {b.protocols.join('/')} · {b.ip_type.join('/')}</td>
+              ))}
+            </tr>
+            <tr>
+              <td><strong>核验日期</strong></td>
+              {airports.map((b) => <td data-col-slug={b.slug}>{b.last_verified}</td>)}
+            </tr>
+            <tr>
+              <td><strong>详情与评测</strong></td>
+              {airports.map((b) => (
+                <td data-col-slug={b.slug}>
+                  <a href={`/airports/${b.slug}/`}>品牌档案</a>
+                  {b.review_slug && <><br /><a href={`/articles/${b.review_slug}/`}>深度评测</a></>}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const checks = document.querySelectorAll<HTMLInputElement>('[data-compare-slug]');
+  checks.forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const slug = chk.dataset.compareSlug;
+      document.querySelectorAll<HTMLElement>(`[data-col-slug="${slug}"]`).forEach((cell) => {
+        cell.hidden = !chk.checked;
+      });
+    });
+  });
+</script>
+
+<style>
+  .compare-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .compare-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+</style>

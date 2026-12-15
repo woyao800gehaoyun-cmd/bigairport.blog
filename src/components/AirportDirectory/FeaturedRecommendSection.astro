@@ -1,0 +1,238 @@
+---
+import type { AirportBrand } from '../../utils/airports';
+
+interface Props {
+  airports: AirportBrand[];
+}
+const { airports } = Astro.props;
+---
+<section class="recommend-band band-coral" id="featured-recommend" aria-labelledby="recommend-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker" style="color: var(--pearl);">2026–2027 FEATURED · 珊瑚粉专题精选</span>
+        <h2 id="recommend-heading" class="section-title" style="color: var(--pearl);">
+          2026–2027机场推荐
+        </h2>
+        <p class="section-desc" style="color: var(--pearl); opacity: 0.96;">
+          数据直接读取自机场品牌动态数据库（新增品牌无需修改首页代码）。所有套餐价格均为打折前标价，合作推广序列与客观测速严格区隔。
+        </p>
+      </div>
+      <div class="recommend-band__cta">
+        <a href="/recommend/" class="btn btn-pearl">进入完整推荐专题</a>
+        <a href="/compare/" class="btn btn-pearl">横向对比套餐</a>
+      </div>
+    </div>
+
+    <!-- Editorial Ledger Rows (dynamically scales to any number of brands — NOT a fixed 6-card grid) -->
+    <div class="recommend-ledger">
+      {airports.map((brand, idx) => (
+        <article class={`ledger-row ${idx === 0 ? 'ledger-row--lead' : ''} reveal`}>
+          <div class="ledger-row__identity">
+            <img
+              src={brand.logo}
+              alt={`${brand.name}品牌印章图标`}
+              width="58"
+              height="58"
+              class="ledger-row__logo"
+              loading="lazy"
+            />
+            <div>
+              <div class="ledger-row__meta-top">
+                <span class="ledger-row__code num-display">{brand.archive_code}</span>
+                <span class="ledger-row__promo-tag">{brand.promotion_status}</span>
+              </div>
+              <h3 class="ledger-row__name">
+                <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+              </h3>
+              <p class="ledger-row__tagline">{brand.tagline}</p>
+            </div>
+          </div>
+
+          <div class="ledger-row__details">
+            <p class="ledger-row__desc">{brand.description}</p>
+            <div class="ledger-row__facts">
+              <div class="fact-box">
+                <span class="fact-box__k">主推套餐</span>
+                <strong class="fact-box__v">{brand.featured_plan}</strong>
+              </div>
+              <div class="fact-box">
+                <span class="fact-box__k">线路 / 协议</span>
+                <strong class="fact-box__v">{brand.route_type.join(' / ')} · {brand.protocols.join(' / ')}</strong>
+              </div>
+              <div class="fact-box">
+                <span class="fact-box__k">客户端支持</span>
+                <strong class="fact-box__v">{brand.clients.slice(0, 3).join('、')} 等</strong>
+              </div>
+              <div class="fact-box">
+                <span class="fact-box__k">最后核验</span>
+                <strong class="fact-box__v">{brand.last_verified}（{brand.promo_code ? `优惠码 ${brand.promo_code}` : '无优惠码'}）</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ledger-row__actions">
+            <a href={`/airports/${brand.slug}/`} class="btn btn-primary">查看品牌档案</a>
+            {brand.review_slug && (
+              <a href={`/articles/${brand.review_slug}/`} class="btn btn-pearl">阅读深度评测</a>
+            )}
+            {brand.cta_enabled && (
+              <a
+                href={brand.register_url}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="ledger-row__ext"
+              >
+                前往官方注册入口 ↗
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .recommend-band {
+    padding: 68px 0;
+    border-top: 3px solid var(--graphite);
+    border-bottom: 3px solid var(--graphite);
+  }
+  .recommend-band__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .recommend-ledger {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.95fr) minmax(0, 1.8fr) minmax(170px, 0.65fr);
+    gap: 20px;
+    align-items: center;
+    background: var(--pearl);
+    color: var(--graphite);
+    border: 2.5px solid var(--graphite);
+    border-radius: 16px 4px 16px 4px;
+    padding: 20px 22px;
+    box-shadow: 6px 6px 0 rgba(65, 64, 71, 0.24);
+  }
+  .ledger-row--lead {
+    border-width: 3px;
+    background: linear-gradient(135deg, #FAF9F7 0%, #FCE8E9 100%);
+  }
+  .ledger-row__identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .ledger-row__logo {
+    border-radius: 12px;
+    border: 2px solid var(--graphite);
+    flex-shrink: 0;
+  }
+  .ledger-row__meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .ledger-row__code {
+    font-size: 0.95rem;
+    color: var(--coral-deep);
+  }
+  .ledger-row__promo-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    background: var(--gray-canvas);
+    border-radius: 4px;
+    color: var(--ink-soft);
+  }
+  .ledger-row__name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .ledger-row__name a {
+    color: var(--graphite);
+  }
+  .ledger-row__name a:hover {
+    color: var(--coral-deep);
+  }
+  .ledger-row__tagline {
+    margin: 4px 0 0;
+    font-size: 0.84rem;
+    color: var(--coral-deep);
+    font-weight: 700;
+  }
+  .ledger-row__desc {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .ledger-row__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fact-box {
+    background: var(--gray-canvas);
+    padding: 8px 10px;
+    border-radius: 6px;
+    border-left: 3px solid var(--coral);
+    font-size: 0.8rem;
+  }
+  .fact-box__k {
+    display: block;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.72rem;
+  }
+  .fact-box__v {
+    color: var(--graphite);
+    font-weight: 700;
+  }
+  .ledger-row__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ledger-row__actions .btn {
+    padding: 9px 14px;
+    font-size: 0.86rem;
+    width: 100%;
+  }
+  .ledger-row__ext {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--coral-deep);
+    padding-top: 2px;
+  }
+  @media (max-width: 1020px) {
+    .ledger-row {
+      grid-template-columns: 1fr;
+    }
+    .ledger-row__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .ledger-row__actions .btn {
+      width: auto;
+      flex: 1 1 140px;
+    }
+  }
+  @media (max-width: 540px) {
+    .ledger-row__facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InteractiveRouteMap from '../../components/RouteMap/InteractiveRouteMap.astro';
+import { getCollection } from 'astro:content';
+
+const routeArticles = (await getCollection('articles'))
+  .filter((a) => a.data.category === '线路图鉴')
+  .sort((a, b) => a.slug.localeCompare(b.slug));
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+    { '@type': 'ListItem', position: 2, name: '线路图鉴', item: 'https://bigairport.blog/routes/' },
+  ],
+};
+---
+<BaseLayout
+  title="机场线路图鉴：中转机场、BGP机场、直连、IPLC与IEPL区别｜机场大观"
+  description="通过交互式概念线路地图与深度专题，系统讲解中转线路、BGP线路、直连线路、IPLC与IEPL专线的工作原理、延迟表现与核验方法。"
+  canonicalPath="/routes/"
+  jsonLd={breadcrumbLd}
+  updatedAt="2026-12-15"
+>
+  <section class="band-coral" style="padding: 40px 0; border-bottom: 3px solid var(--graphite);">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航" style="color: var(--pearl);">
+        <a href="/" style="color: var(--pearl);">首页</a><span>/</span><span>线路图鉴</span>
+      </nav>
+      <span class="stamp-badge">原创交互图解 · 线路知识库</span>
+      <h1 class="section-title" style="color: var(--pearl); margin-top: 12px;">机场线路图鉴（中转 / BGP / 直连 / IPLC / IEPL）</h1>
+      <p class="section-desc" style="color: var(--pearl); opacity: 0.96;">
+        看懂线路是选对机场的第一步。本页提供概念交互式路由图与全套线路专题文章，帮助你分辨公网中转、多线BGP与跨境专线的核心差异。
+      </p>
+    </div>
+  </section>
+
+  <InteractiveRouteMap />
+
+  <section class="band-gray paper-divider-top" style="padding: 52px 0;">
+    <div class="wrap">
+      <h2 class="section-title" style="margin-bottom: 20px;">线路专题深度文章</h2>
+      <div class="topic-grid">
+        {routeArticles.map((post) => (
+          <article class="topic-card">
+            <span class="tape-label">{post.data.category}</span>
+            <h3><a href={`/articles/${post.slug}/`}>{post.data.title}</a></h3>
+            <p>{post.data.description}</p>
+            <a href={`/articles/${post.slug}/`} class="topic-card__more">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .topic-card {
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 14px 4px 14px 4px;
+    padding: 20px;
+    box-shadow: 4px 4px 0 rgba(65, 64, 71, 0.12);
+    display: flex;
+    flex-direction: column;
+  }
+  .topic-card h3 {
+    margin: 10px 0 8px;
+    font-size: 1.15rem;
+  }
+  .topic-card h3 a { color: var(--graphite); }
+  .topic-card p {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .topic-card__more {
+    font-weight: 800;
+    font-size: 0.86rem;
+  }
+</style>

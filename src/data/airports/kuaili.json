@@ -1,0 +1,87 @@
+{
+  "slug": "kuaili",
+  "name": "快狸",
+  "archive_code": "NO.003",
+  "logo": "/images/brands/kuaili.svg",
+  "tagline": "15元低门槛试错与 35元/250G 中档月付甜点位",
+  "description": "快狸主打灵活纯月付路线，起步价低至 15 元/月（50G），适合先小额验证本地宽带体验；中档「灵狸」套餐 35 元/月给到 250G 流量，在中等流量区间单价颇具吸引力，并支持优惠码 kl888。",
+  "official_url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "register_url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "promo_code": "kl888",
+  "pricing": "月付 15元/月起｜中档灵狸 35元/250G（折前）",
+  "featured_plan": "灵狸 35元/月（250G）｜基础 15元/50G",
+  "packages": [
+    {
+      "name": "基础套餐",
+      "price": "15元/月（折前）",
+      "traffic": "50G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "小狸",
+      "price": "22元/月（折前）",
+      "traffic": "100G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "灵狸",
+      "price": "35元/月（折前）",
+      "traffic": "250G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": true
+    },
+    {
+      "name": "夜狸",
+      "price": "95元/月（折前）",
+      "traffic": "500G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "天狸",
+      "price": "180元/月（折前）",
+      "traffic": "1T/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    }
+  ],
+  "traffic": "50G/月 – 1T/月",
+  "traffic_period": "按月重置",
+  "billing_type": ["月付"],
+  "route_type": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash（以官网面板为准）"],
+  "ip_type": ["待核验"],
+  "advantages": [
+    "15 元/50G 起步门槛低，初次尝试几乎没有沉没成本",
+    "灵狸档 35 元给到 250G 月流量，对每月 150G–250G 用户性价比突出",
+    "五档命名与流量阶梯清晰，支持优惠码 kl888"
+  ],
+  "limitations": [
+    "暂未提供百元内年付小包及不限时按量流量包",
+    "500G（95元）与 1T（180元）大流量档折前标价高于极连云同档位",
+    "底层线路架构、协议清单与 IP 属性待核验"
+  ],
+  "audience": [
+    "不愿绑定长期年付、习惯按月灵活续费或换档的用户",
+    "每月稳定使用 150G–250G 的日常主力人群",
+    "希望用 15 元低价先行实测本地宽带适配度的新手"
+  ],
+  "evidence_sources": [
+    "项目授权品牌资料库（2026-12-12 核对套餐表、注册入口与优惠码 kl888）"
+  ],
+  "verification_status": "部分核验（套餐与入口已核验，底层线路与IP待核验）",
+  "last_verified": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "display_order": 3,
+  "promotion_status": "合作推广序列第 3 位（非客观测速排名）",
+  "cta_enabled": true,
+  "review_slug": "review-kuaili"
+}

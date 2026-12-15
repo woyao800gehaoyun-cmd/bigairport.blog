@@ -1,0 +1,60 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<span class="brand-logo">
+  <svg
+    class="brand-logo__mark"
+    viewBox="0 0 56 56"
+    width="40"
+    height="40"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect x="3" y="3" width="50" height="50" rx="13" fill="#F27C83" stroke="#414047" stroke-width="2.5" />
+    <rect x="8" y="8" width="40" height="40" rx="9" fill="#FAF9F7" stroke="#414047" stroke-width="1.6" stroke-dasharray="4 3" />
+    <path d="M13 30L43 15L34 42L26 32L13 30Z" fill="#F27C83" stroke="#414047" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M43 15L26 32L26 40L31 35" fill="#F8B9BC" stroke="#414047" stroke-width="1.8" stroke-linejoin="round" />
+    <circle cx="17" cy="40" r="2.6" fill="#D95765" />
+  </svg>
+  <span class="brand-logo__text">
+    <span class="brand-logo__name">机场大观</span>
+    {!compact && <span class="brand-logo__meta">bigairport.blog · 2026–2027</span>}
+  </span>
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--graphite);
+  }
+  .brand-logo__mark {
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a:hover .brand-logo__mark {
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .brand-logo__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-logo__name {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--graphite);
+  }
+  .brand-logo__meta {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--coral-deep);
+    letter-spacing: 0.04em;
+  }
+</style>

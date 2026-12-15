@@ -1,0 +1,342 @@
+---
+import BrandLogo from '../Illustration/BrandLogo.astro';
+import { primaryNav } from '../../data/navigation/siteNav';
+
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="机场大观首页">
+      <BrandLogo />
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <ul class="desktop-nav__list">
+        {primaryNav.map((item) => {
+          const isActive = item.href === '/'
+            ? currentPath === '/'
+            : currentPath.startsWith(item.href);
+          return (
+            <li class={`desktop-nav__item ${item.children ? 'has-dropdown' : ''}`}>
+              <a
+                href={item.href}
+                class={`desktop-nav__link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+              {item.children && (
+                <div class="dropdown-panel">
+                  {item.children.map((sub) => (
+                    <a href={sub.href} class="dropdown-panel__link">
+                      <span class="dropdown-panel__label">{sub.label}</span>
+                      {sub.desc && <span class="dropdown-panel__desc">{sub.desc}</span>}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button type="button" class="search-trigger" data-open-search aria-label="打开全站搜索 (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20L16.2 16.2" stroke-linecap="round" />
+        </svg>
+        <span class="search-trigger__label">搜索</span>
+        <kbd class="search-trigger__kbd">Ctrl K</kbd>
+      </button>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        data-open-drawer
+        aria-label="打开移动端导航菜单"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer Menu -->
+<div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+  <div class="mobile-drawer__backdrop" data-close-drawer></div>
+  <div class="mobile-drawer__sheet" role="dialog" aria-modal="true" aria-label="移动端导航菜单">
+    <div class="mobile-drawer__head">
+      <BrandLogo compact />
+      <button type="button" class="mobile-drawer__close" data-close-drawer aria-label="关闭菜单">✕</button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="移动端主导航">
+      {primaryNav.map((item) => (
+        <div class="mobile-nav-group">
+          <a href={item.href} class="mobile-nav-group__title">{item.label}</a>
+          {item.children && (
+            <div class="mobile-nav-group__subs">
+              {item.children.map((sub) => (
+                <a href={sub.href} class="mobile-nav-group__sub">{sub.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+  </div>
+</div>
+
+<script>
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-open-drawer]');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const closeBtns = document.querySelectorAll('[data-close-drawer]');
+
+  function setDrawer(open: boolean) {
+    if (!drawer || !openBtn) return;
+    drawer.hidden = !open;
+    openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  openBtn?.addEventListener('click', () => setDrawer(true));
+  closeBtns.forEach((b) => b.addEventListener('click', () => setDrawer(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.hidden) setDrawer(false);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(233, 234, 236, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--graphite);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: var(--header-h);
+  }
+  .site-header__brand {
+    flex-shrink: 0;
+  }
+  .desktop-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  .desktop-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .desktop-nav__item {
+    position: relative;
+  }
+  .desktop-nav__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--graphite);
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 150ms ease, color 150ms ease;
+  }
+  .desktop-nav__link:hover {
+    background: var(--coral-light);
+    color: var(--graphite);
+  }
+  .desktop-nav__link.is-active {
+    background: var(--coral);
+    color: var(--pearl);
+    box-shadow: 2px 2px 0 var(--graphite);
+  }
+  .dropdown-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 240px;
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 12px 4px 12px 4px;
+    box-shadow: 6px 6px 0 rgba(65, 64, 71, 0.16);
+    padding: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 80;
+  }
+  .desktop-nav__item:hover .dropdown-panel,
+  .desktop-nav__item:focus-within .dropdown-panel {
+    display: flex;
+  }
+  .dropdown-panel__link {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: var(--graphite);
+  }
+  .dropdown-panel__link:hover {
+    background: var(--coral-tint);
+  }
+  .dropdown-panel__label {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .dropdown-panel__desc {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: var(--pearl);
+    border: 2px solid var(--graphite);
+    border-radius: 999px;
+    color: var(--graphite);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-body);
+    box-shadow: 2px 2px 0 var(--graphite);
+  }
+  .search-trigger:hover {
+    background: var(--coral-light);
+  }
+  .search-trigger__kbd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    background: var(--gray-canvas);
+    border: 1px solid var(--border-ink);
+    border-radius: 4px;
+  }
+  .mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: var(--coral);
+    border: 2px solid var(--graphite);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .mobile-menu-btn span {
+    display: block;
+    height: 2.5px;
+    background: var(--pearl);
+    border-radius: 2px;
+  }
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+  }
+  .mobile-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(65, 64, 71, 0.55);
+  }
+  .mobile-drawer__sheet {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(340px, 88vw);
+    height: 100%;
+    background: var(--pearl);
+    border-left: 3px solid var(--graphite);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 18px;
+  }
+  .mobile-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed rgba(65, 64, 71, 0.25);
+    margin-bottom: 14px;
+  }
+  .mobile-drawer__close {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--graphite);
+    background: var(--coral);
+    color: var(--pearl);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mobile-nav-group {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-ink);
+  }
+  .mobile-nav-group__title {
+    display: block;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--graphite);
+    margin-bottom: 6px;
+  }
+  .mobile-nav-group__subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mobile-nav-group__sub {
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    background: var(--gray-canvas);
+    border-radius: 999px;
+    color: var(--graphite);
+  }
+  @media (max-width: 1120px) {
+    .desktop-nav {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 480px) {
+    .search-trigger__kbd,
+    .search-trigger__label {
+      display: none;
+    }
+    .search-trigger {
+      padding: 8px 10px;
+    }
+    .site-header__inner {
+      gap: 8px;
+    }
+  }
+</style>

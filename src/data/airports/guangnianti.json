@@ -1,0 +1,87 @@
+{
+  "slug": "guangnianti",
+  "name": "光年梯",
+  "archive_code": "NO.001",
+  "logo": "/images/brands/guangnianti.svg",
+  "tagline": "百元内年付小包与高配月付并行的全能起点",
+  "description": "光年梯在机场大观的核验档案中以「低门槛年付小包 + 宽裕月付起步档」见长。其限时年付小包折前标价 89 元/年（每月 50G 流量重置），月付基础套餐 18 元给到 120G，向上延伸至 220G、450G 及 130 元至尊档，并支持结算优惠码 GNT80。",
+  "official_url": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "register_url": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "promo_code": "GNT80",
+  "pricing": "限时年付 89元/年起｜月付 18元/月起（折前）",
+  "featured_plan": "限时年付小包 89元/年（每月 50G）",
+  "packages": [
+    {
+      "name": "限时年付小包",
+      "price": "89元/年（折前）",
+      "traffic": "50G/月",
+      "period": "每月重置（年付）",
+      "billing": "年付",
+      "recommended": true
+    },
+    {
+      "name": "基础套餐",
+      "price": "18元/月（折前）",
+      "traffic": "120G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "晋级版",
+      "price": "34元/月（折前）",
+      "traffic": "220G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "专业版",
+      "price": "68元/月（折前）",
+      "traffic": "450G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "至尊版",
+      "price": "130元/月（折前）",
+      "traffic": "待核验（高配大流量）",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    }
+  ],
+  "traffic": "50G/月 – 450G+/月",
+  "traffic_period": "按月重置（年付小包亦为每月重置）",
+  "billing_type": ["年付", "月付"],
+  "route_type": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash（以官网面板为准）"],
+  "ip_type": ["待核验"],
+  "advantages": [
+    "限时年付小包 89 元/年（每月 50G），适合轻度办公与备用长期挂机",
+    "月付基础档 18 元给到 120G，比同价位常见 100G 档多出 20G",
+    "支持结算优惠码 GNT80，进一步降低实际入手成本",
+    "从 50G 到 450G 及至尊版阶梯完整，升级路径顺畅"
+  ],
+  "limitations": [
+    "至尊版 130 元档位具体月流量上限在当前核验清单中未注明，需以官网实时面板为准",
+    "底层线路架构、协议清单与出口 IP 属性标注待核验，建议按自身宽带环境先小额体验"
+  ],
+  "audience": [
+    "预算在百元以内、希望一年省心在线查资料与轻度使用的用户",
+    "追求 18 元月付即可获得 120G 以上流量的上班族与学生群体",
+    "需要从基础月付平滑过渡到 220G–450G 档位的多设备用户"
+  ],
+  "evidence_sources": [
+    "项目授权品牌资料库（2026-12-12 核对套餐表、注册入口与优惠码 GNT80）"
+  ],
+  "verification_status": "部分核验（套餐与入口已核验，底层线路与IP待核验）",
+  "last_verified": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "display_order": 1,
+  "promotion_status": "合作推广序列第 1 位（非客观测速排名）",
+  "cta_enabled": true,
+  "review_slug": "review-guangnianti"
+}

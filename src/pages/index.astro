@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PosterHero from '../components/Hero/PosterHero.astro';
+import FeaturedRecommendSection from '../components/AirportDirectory/FeaturedRecommendSection.astro';
+import BrandStampArchive from '../components/AirportArchive/BrandStampArchive.astro';
+import InteractiveRouteMap from '../components/RouteMap/InteractiveRouteMap.astro';
+import IpTypesSection from '../components/ProtocolGuide/IpTypesSection.astro';
+import ClientCenterSection from '../components/ClientIllustration/ClientCenterSection.astro';
+import ProtocolEncyclopediaSection from '../components/ProtocolGuide/ProtocolEncyclopediaSection.astro';
+import EditorialArticlesSection from '../components/ArticleList/EditorialArticlesSection.astro';
+import SignalGuideMascot from '../components/Illustration/SignalGuideMascot.astro';
+import { getAllAirports } from '../utils/airports';
+import { getCollection } from 'astro:content';
+
+const airports = getAllAirports();
+const allArticles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt)
+);
+const reviewArticles = allArticles.filter(
+  (a) => a.data.category === '品牌评测' || a.data.category === '核心指南'
+);
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026–2027年机场推荐品牌档案列表',
+  numberOfItems: airports.length,
+  itemListElement: airports.map((brand, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: brand.name,
+    url: `https://bigairport.blog/airports/${brand.slug}/`,
+  })),
+};
+---
+<BaseLayout
+  title="2026–2027年机场推荐：机场品牌评测、线路对比与客户端指南｜机场大观"
+  description="机场大观整理2026–2027年机场推荐与梯子推荐内容，涵盖机场品牌评测、套餐对比、中转机场、BGP机场、直连机场、原生IP、家宽IP、SS、SSR、V2Ray、Trojan，以及Windows、Mac、Android、iOS和Linux客户端教程，帮助用户了解不同机场服务的差异与选择方法。"
+  canonicalPath="/"
+  jsonLd={itemListJsonLd}
+  updatedAt="2026-12-15"
+>
+  <!-- Section 2: Poster Hero + Full-width Panoramic Paper-Plane Illustration -->
+  <PosterHero brandCount={airports.length} articleCount={allArticles.length} />
+
+  <!-- Mascot Editorial Guide Strip -->
+  <div class="band-pearl" style="padding: 20px 0;">
+    <div class="wrap" style="display: flex; justify-content: center;">
+      <SignalGuideMascot
+        title="纸翼向导 · 小航导览"
+        tip="初次挑选机场？先看下方珊瑚粉精选档案对比年付/月付门槛，再往下点开动态线路地图与五大系统客户端教程。"
+      />
+    </div>
+  </div>
+
+  <!-- Section 3: Featured Airport Recommend (Large Coral Pink Band) -->
+  <FeaturedRecommendSection airports={airports} />
+
+  <!-- Section 4: Stamp & Archive Brand Directory -->
+  <BrandStampArchive airports={airports} />
+
+  <!-- Section 5: Interactive Conceptual Route Map -->
+  <InteractiveRouteMap />
+
+  <!-- Section 6: IP Type Visual Atlas -->
+  <IpTypesSection />
+
+  <!-- Section 7: Client Center with Original Device Collage -->
+  <ClientCenterSection />
+
+  <!-- Section 8: Protocol Encyclopedia -->
+  <ProtocolEncyclopediaSection />
+
+  <!-- Sections 9 & 10: Deep Editorial Reviews + Irregular Latest Magazine Articles -->
+  <EditorialArticlesSection reviews={reviewArticles} latest={allArticles} />
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="纠错与核验｜机场大观"
+  description="如发现机场大观收录的品牌套餐价格变动、优惠码失效或教程版本更新，请查阅纠错与核验流程。"
+  canonicalPath="/corrections/"
+  updatedAt="2026-12-15"
+>
+  <section class="band-pearl" style="padding: 52px 0;">
+    <div class="wrap-narrow prose">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>纠错与核验</span>
+      </nav>
+      <h1>纠错与事实核验流程</h1>
+      <p>为了保证机场大观（bigairport.blog）的品牌数据库与教程长期准确，我们采用以下核验机制：</p>
+      <ol>
+        <li><strong>套餐与优惠码复核：</strong>每份品牌档案均记录 <code>last_verified</code> 最后核验日期，标价统一注明「打折前」。</li>
+        <li><strong>待核验字段透明标注：</strong>凡尚未取得公开路由、ASN 或官方技术白皮书证实的线路/协议/IP属性，统一显示「待核验」。</li>
+        <li><strong>反馈与修正：</strong>如果你发现某品牌套餐已下架、价格变更或客户端软件已发布重大变更，可通过 GitHub 仓库 Issue 提交证据截图或官方公告链接，我们核实后将同步更新数据库并在更新记录中注明。</li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

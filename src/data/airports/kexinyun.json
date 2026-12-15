@@ -1,0 +1,85 @@
+{
+  "slug": "kexinyun",
+  "name": "可信云",
+  "archive_code": "NO.006",
+  "logo": "/images/brands/kexinyun.svg",
+  "tagline": "纯月付流量给足，旗舰档直达 1.2T/月上限",
+  "description": "可信云专注纯月付高配流量路线：15 元给 60G、25 元给 150G、50 元给 300G、100 元给 600G，最高 200 元旗舰版提供 1.2T/月（当前六家品牌单月最高上限），支持优惠码 kxy80。",
+  "official_url": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "register_url": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "promo_code": "kxy80",
+  "pricing": "月付 15元/60G起｜最高 200元/1.2T（折前）",
+  "featured_plan": "基础版 25元/150G｜旗舰版 200元/1.2T",
+  "packages": [
+    {
+      "name": "月付小包",
+      "price": "15元/月（折前）",
+      "traffic": "60G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "基础版",
+      "price": "25元/月（折前）",
+      "traffic": "150G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": true
+    },
+    {
+      "name": "标准版",
+      "price": "50元/月（折前）",
+      "traffic": "300G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "专业版",
+      "price": "100元/月（折前）",
+      "traffic": "600G/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    },
+    {
+      "name": "旗舰版",
+      "price": "200元/月（折前）",
+      "traffic": "1.2T/月",
+      "period": "按月重置",
+      "billing": "月付",
+      "recommended": false
+    }
+  ],
+  "traffic": "60G/月 – 1.2T/月",
+  "traffic_period": "按月重置",
+  "billing_type": ["月付"],
+  "route_type": ["待核验"],
+  "protocols": ["待核验"],
+  "clients": ["Clash Verge", "Shadowrocket", "V2RayN", "v2rayNG", "Stash（以官网面板为准）"],
+  "ip_type": ["待核验"],
+  "advantages": [
+    "全系纯月付每档给量扎实：15元/60G、25元/150G、50元/300G、100元/600G",
+    "旗舰版 200 元提供 1.2T/月，是当前六家中单月配额最高档",
+    "阶梯呈线性倍数递增，算账直观，支持优惠码 kxy80"
+  ],
+  "limitations": [
+    "缺少百元内年付小包及不限时按量包，轻度备用场景灵活度略弱",
+    "底层线路架构、协议清单与 IP 属性待核验"
+  ],
+  "audience": [
+    "每月稳定消耗 150G–1.2T 的纯月付中重度影音与多设备家庭用户",
+    "希望 15 元起步拿到 60G 月流量的务实月付用户"
+  ],
+  "evidence_sources": [
+    "项目授权品牌资料库（2026-12-12 核对套餐表、注册入口与优惠码 kxy80）"
+  ],
+  "verification_status": "部分核验（套餐与入口已核验，底层线路与IP待核验）",
+  "last_verified": "2026-12-15",
+  "updated_at": "2026-12-15",
+  "display_order": 6,
+  "promotion_status": "合作推广序列第 6 位（非客观测速排名）",
+  "cta_enabled": true,
+  "review_slug": "review-kexinyun"
+}

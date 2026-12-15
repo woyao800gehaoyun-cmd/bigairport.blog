@@ -1,0 +1,148 @@
+---
+import BrandLogo from '../Illustration/BrandLogo.astro';
+import { footerComplianceLinks } from '../../data/navigation/siteNav';
+---
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <div class="wrap site-footer__grid">
+      <!-- Column 1: Brand -->
+      <div class="footer-col">
+        <BrandLogo />
+        <p class="footer-col__desc">
+          机场大观（bigairport.blog）致力于用清晰、客观、可视化的方式整理 2026–2027 年机场推荐、梯子推荐、线路图鉴、协议百科与全平台客户端教程。
+        </p>
+        <p class="footer-col__slogan">「看懂线路，找到适合自己的网络节点。」</p>
+      </div>
+
+      <!-- Column 2: Core Navigation -->
+      <div class="footer-col">
+        <h3 class="footer-col__title">核心栏目</h3>
+        <ul class="footer-links">
+          <li><a href="/recommend/">2026–2027年机场推荐</a></li>
+          <li><a href="/tizi/">2026–2027年梯子推荐</a></li>
+          <li><a href="/ranking/">机场排行榜与选购视角</a></li>
+          <li><a href="/airports/">机场品牌数据库</a></li>
+          <li><a href="/compare/">机场品牌与套餐对比</a></li>
+          <li><a href="/articles/">全部原创文章索引</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Knowledge & Services -->
+      <div class="footer-col">
+        <h3 class="footer-col__title">知识图鉴与服务</h3>
+        <ul class="footer-links">
+          <li><a href="/routes/">动态线路地图（中转 / BGP / 直连 / IPLC）</a></li>
+          <li><a href="/ip-types/">IP类型图鉴（原生 / 家宽 / 住宅 / 机房）</a></li>
+          <li><a href="/clients/">客户端中心（Win / Mac / Android / iOS / Linux）</a></li>
+          <li><a href="/protocols/">协议百科（SS / V2Ray / VLESS / Trojan / sing-box）</a></li>
+          <li><a href="/guides/">客户端使用教程</a></li>
+          <li><a href="/faq/">故障排查与常见问题</a></li>
+          <li><a href="/rss.xml">RSS 订阅源</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="wrap site-footer__bottom-inner">
+      <div class="footer-compliance">
+        {footerComplianceLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+      <div class="footer-copy">
+        © 2026–2027 机场大观 · bigairport.blog｜事实核验与推广顺序透明披露
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 0;
+    border-top: 3px solid var(--graphite);
+  }
+  .site-footer__top {
+    background: var(--gray-canvas);
+    padding: 54px 0 44px;
+  }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 32px;
+  }
+  .footer-col__desc {
+    margin: 14px 0 10px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .footer-col__slogan {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 12px;
+    background: var(--coral-light);
+    color: var(--graphite);
+    font-weight: 800;
+    font-size: 0.85rem;
+    border-left: 4px solid var(--coral-deep);
+  }
+  .footer-col__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin: 0 0 14px;
+    color: var(--graphite);
+  }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  .footer-links a {
+    color: var(--graphite);
+    font-weight: 600;
+  }
+  .footer-links a:hover {
+    color: var(--coral-deep);
+    text-decoration: underline;
+  }
+  .site-footer__bottom {
+    background: var(--coral);
+    color: var(--pearl);
+    padding: 18px 0;
+    border-top: 2px solid var(--graphite);
+  }
+  .site-footer__bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.84rem;
+  }
+  .footer-compliance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footer-compliance a {
+    color: var(--pearl);
+    font-weight: 700;
+  }
+  .footer-compliance a:hover {
+    text-decoration: underline;
+    color: var(--graphite);
+  }
+  .footer-copy {
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

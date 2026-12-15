@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeaturedRecommendSection from '../../components/AirportDirectory/FeaturedRecommendSection.astro';
+import SignalGuideMascot from '../../components/Illustration/SignalGuideMascot.astro';
+import { getAllAirports } from '../../utils/airports';
+
+const airports = getAllAirports();
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+    { '@type': 'ListItem', position: 2, name: '2026–2027年机场推荐', item: 'https://bigairport.blog/recommend/' },
+  ],
+};
+---
+<BaseLayout
+  title="2026–2027年机场推荐专题：精选品牌档案、年付小包与月付方案｜机场大观"
+  description="2026–2027年机场推荐专题页：按预算、年付小包、纯月付大流量与不限时按量场景拆解六大核验机场品牌，附套餐对比与避坑指南。"
+  canonicalPath="/recommend/"
+  jsonLd={breadcrumbLd}
+  updatedAt="2026-12-15"
+>
+  <section class="page-banner band-gray">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>2026–2027年机场推荐</span>
+      </nav>
+      <span class="stamp-badge stamp-badge--coral">核心专题 · 持续更新</span>
+      <h1 class="section-title" style="margin-top: 12px;">2026–2027年机场推荐</h1>
+      <p class="section-desc">
+        不盲目堆砌测速截图，也不把合作推广顺序伪装成绝对性能第一。本专题将真实核验的套餐阶梯、计费方式、优惠码与适用人群透明呈现。
+      </p>
+      <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="/articles/airport-recommend-2026-2027/" class="btn btn-primary">阅读万字《机场推荐完整指南》</a>
+        <a href="/tizi/" class="btn btn-pearl">查看《2026–2027年梯子推荐》</a>
+        <a href="/compare/" class="btn btn-ghost">进入品牌对比工具</a>
+      </div>
+    </div>
+  </section>
+
+  <FeaturedRecommendSection airports={airports} />
+
+  <section class="band-pearl" style="padding: 56px 0;">
+    <div class="wrap">
+      <h2 class="section-title" style="margin-bottom: 16px;">按真实使用场景快速对号入座</h2>
+      <div class="scenario-grid">
+        <div class="scenario-box">
+          <h3>百元内轻度年付 / 备用</h3>
+          <p>如果你每月只消耗 30G–60G，用于查开发文档、收发邮件或当作备用节点，优先看 <strong>光年梯（89元/年·50G/月）</strong> 与 <strong>极连云（96元/年·60G/月）</strong>。</p>
+          <a href="/ranking/#annual">查看年付机场专题 →</a>
+        </div>
+        <div class="scenario-box">
+          <h3>15元低门槛月付试水</h3>
+          <p>不想一次买一年、希望先测试本地电信/联通/移动宽带实际连通表现，可从 <strong>快狸（15元/50G）</strong>、<strong>速界（15元/50G）</strong> 或 <strong>可信云（15元/60G）</strong> 起步。</p>
+          <a href="/ranking/#monthly">查看月付机场专题 →</a>
+        </div>
+        <div class="scenario-box">
+          <h3>500G–1.2T 大流量主力</h3>
+          <p>家庭多设备、高清流媒体或高频云端同步用户，建议直接对照 <strong>极连云（60元/500G、122元/1T）</strong> 与 <strong>可信云（100元/600G、200元/1.2T）</strong>。</p>
+          <a href="/compare/">横向对比所有大流量套餐 →</a>
+        </div>
+        <div class="scenario-box">
+          <h3>用完为止·不限时流量包</h3>
+          <p>出差或偶尔使用、讨厌月底流量清零？目前六家核验品牌中仅 <strong>极连云</strong> 明确提供 <strong>399元/600G 不限时套餐</strong>。</p>
+          <a href="/airports/jilianyun/">查看极连云完整档案 →</a>
+        </div>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <SignalGuideMascot
+          title="选型核验提醒"
+          tip="所有品牌的线路架构（中转/BGP/直连）、支持协议与出口 IP 类型在取得公开实测证据前均保持「待核验」标记，建议先小额月付实测再决定长期方案。"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-banner {
+    padding: 40px 0 44px;
+    border-bottom: 2px solid var(--graphite);
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .scenario-box {
+    background: var(--gray-canvas);
+    border: 2px solid var(--graphite);
+    border-radius: 14px 4px 14px 4px;
+    padding: 20px;
+    box-shadow: 4px 4px 0 rgba(65, 64, 71, 0.12);
+  }
+  .scenario-box h3 {
+    margin: 0 0 8px;
+    color: var(--coral-deep);
+    font-size: 1.15rem;
+  }
+  .scenario-box p {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+  }
+  .scenario-box a {
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+  @media (max-width: 720px) {
+    .scenario-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

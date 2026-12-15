@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt)
+);
+const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.category)))];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://bigairport.blog/' },
+    { '@type': 'ListItem', position: 2, name: '全部文章', item: 'https://bigairport.blog/articles/' },
+  ],
+};
+---
+<BaseLayout
+  title="全部原创文章索引：机场推荐、线路图鉴、协议百科与客户端教程｜机场大观"
+  description="浏览机场大观全部深度原创文章，按核心指南、品牌评测、线路图鉴、IP图鉴、协议百科与五大系统客户端分类筛选。"
+  canonicalPath="/articles/"
+  jsonLd={breadcrumbLd}
+  updatedAt="2026-12-15"
+>
+  <section class="band-coral" style="padding: 40px 0; border-bottom: 3px solid var(--graphite);">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航" style="color: var(--pearl);">
+        <a href="/" style="color: var(--pearl);">首页</a><span>/</span><span>全部文章</span>
+      </nav>
+      <span class="stamp-badge">共收录 {articles.length} 篇深度原创</span>
+      <h1 class="section-title" style="color: var(--pearl); margin-top: 12px;">机场大观原创文章总览</h1>
+      <div class="cat-bar" role="group" aria-label="按文章分类筛选">
+        {categories.map((cat, idx) => (
+          <button type="button" class={`cat-btn ${idx === 0 ? 'is-active' : ''}`} data-cat-filter={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-pearl" style="padding: 48px 0;">
+    <div class="wrap">
+      <div class="art-list" id="articles-grid">
+        {articles.map((post) => (
+          <article class="art-row" data-art-cat={post.data.category}>
+            <div class="art-row__meta">
+              <span class="tape-label">{post.data.category}</span>
+              <time datetime={post.data.updatedAt}>{post.data.updatedAt}</time>
+            </div>
+            <h2 class="art-row__title">
+              <a href={`/articles/${post.slug}/`}>{post.data.title}</a>
+            </h2>
+            <p class="art-row__desc">{post.data.description}</p>
+            <div class="art-row__foot">
+              <span>主词：{post.data.primaryKeyword}</span>
+              <a href={`/articles/${post.slug}/`}>阅读全文 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]');
+  const rows = document.querySelectorAll<HTMLElement>('[data-art-cat]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.catFilter || '全部';
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      rows.forEach((r) => {
+        r.hidden = cat !== '全部' && r.dataset.artCat !== cat;
+      });
+    });
+  });
+</script>
+
+<style>
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .cat-btn {
+    padding: 7px 14px;
+    border: 2px solid var(--graphite);
+    border-radius: 999px;
+    background: var(--pearl);
+    color: var(--graphite);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .cat-btn.is-active,
+  .cat-btn:hover {
+    background: var(--graphite);
+    color: var(--pearl);
+  }
+  .art-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .art-row {
+    background: var(--gray-canvas);
+    border: 2px solid var(--graphite);
+    border-radius: 14px 4px 14px 4px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .art-row__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .art-row__title {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    line-height: 1.38;
+  }
+  .art-row__title a { color: var(--graphite); }
+  .art-row__desc {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .art-row__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-ink);
+  }
+  .art-row__foot a { font-weight: 800; }
+</style>
