@@ -5,8 +5,8 @@
   "logo": "/images/brands/kexinyun.svg",
   "tagline": "纯月付流量给足，旗舰档直达 1.2T/月上限",
   "description": "可信云专注纯月付高配流量路线：15 元给 60G、25 元给 150G、50 元给 300G、100 元给 600G，最高 200 元旗舰版提供 1.2T/月（当前六家品牌单月最高上限），支持优惠码 kxy80。",
-  "official_url": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
-  "register_url": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "official_url": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "register_url": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
   "promo_code": "kxy80",
   "pricing": "月付 15元/60G起｜最高 200元/1.2T（折前）",
   "featured_plan": "基础版 25元/150G｜旗舰版 200元/1.2T",
@@ -79,7 +79,8 @@
   "last_verified": "2026-12-15",
   "updated_at": "2026-12-15",
   "display_order": 6,
-  "promotion_status": "合作推广序列第 6 位（非客观测速排名）",
+  "promotion_status": "综合推荐排名第 6 位（合作推广序列）",
+  "ranking_reason": "可信云排在第六，但真别因此小看它——它不是不划算，而是定位更偏「纯月付大流量实干派」。它没有百元内年付小包，也没有不限时流量包，对轻度查资料和应急备用人群的吸引力确实不如光年梯、极连云；可只要你盯着纯月付看，它从 15 元/60G、25 元/150G、50 元/300G 一路给到 200 元/1.2T（六家唯一突破 1T 上限的月付档），每一档都给足分量，叠加优惠码 kxy80 后对纯月付中重度用户其实非常友好。",
   "cta_enabled": true,
   "review_slug": "review-kexinyun"
 }

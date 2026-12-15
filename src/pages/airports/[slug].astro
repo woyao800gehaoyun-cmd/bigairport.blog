@@ -79,8 +79,14 @@ const breadcrumbLd = {
   <section class="band-pearl" style="padding: 48px 0;">
     <div class="wrap brand-detail-grid">
       <div>
-        <h2 class="section-title" style="font-size: 1.65rem; margin-bottom: 12px;">品牌概览与编辑说明</h2>
+        <h2 class="section-title" style="font-size: 1.65rem; margin-bottom: 12px;">品牌概览与排名原因说明</h2>
         <p style="font-size: 1rem; color: var(--ink-soft); margin-top: 0;">{brand.description}</p>
+        {brand.ranking_reason && (
+          <blockquote style="margin: 16px 0 24px; padding: 16px 20px; background: var(--coral-tint); border-left: 5px solid var(--coral-deep); border-radius: 0 12px 12px 0;">
+            <strong>为什么排在第 {brand.display_order} 位？</strong>
+            <p style="margin: 8px 0 0; font-size: 0.95rem; line-height: 1.75;">{brand.ranking_reason}</p>
+          </blockquote>
+        )}
 
         <h2 class="section-title" style="font-size: 1.55rem; margin: 32px 0 12px;">已核验套餐档位表（折前标价）</h2>
         <div class="table-scroll">

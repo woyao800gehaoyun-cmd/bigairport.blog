@@ -36,6 +36,7 @@ export interface AirportBrand {
   updated_at: string;
   display_order: number;
   promotion_status: string;
+  ranking_reason?: string;
   cta_enabled: boolean;
   review_slug?: string;
 }
