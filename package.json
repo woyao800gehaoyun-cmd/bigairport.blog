@@ -10,7 +10,8 @@
     "build": "astro build && npx pagefind --site dist",
     "build:astro": "astro build",
     "preview": "astro preview",
-    "audit": "node scripts/audit/site-audit.mjs"
+    "audit": "node scripts/audit/site-audit.mjs",
+    "push": "node scripts/build/auto-push.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
