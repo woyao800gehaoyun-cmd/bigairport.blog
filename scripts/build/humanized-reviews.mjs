@@ -2,7 +2,7 @@ export const brandRankingProfiles = {
   'review-guangnianti': {
     rank: 1,
     name: '光年梯',
-    url: 'https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu',
+    url: 'https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu',
     code: 'GNT80',
     headline: '为什么把光年梯排在 2026–2027 榜单第 1 位？',
     whyRank: `老实讲，给六家机场排座次的时候，我们最先纠结的就是第一名给光年梯还是极连云。把两家套餐表铺在桌上仔细算完账后，最终把光年梯放在第 1 位，理由其实特别接地气——它对「第一次买机场、不想花冤枉钱、又怕流量不够」的普通人最友好。
